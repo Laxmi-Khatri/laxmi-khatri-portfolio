@@ -18,7 +18,7 @@ export function Contact() {
     e.preventDefault();
     setErrorMessage('');
 
-    const accessKey = process.env.VITE_WEB3FORMS_API_KEY;
+    const accessKey = import.meta.env.VITE_WEB3FORMS_API_KEY;
     if (!accessKey) {
       setErrorMessage('Missing Web3Forms API key. Set VITE_WEB3FORMS_API_KEY in your .env file.');
       return;
