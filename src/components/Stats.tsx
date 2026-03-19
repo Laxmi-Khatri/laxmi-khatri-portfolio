@@ -56,7 +56,7 @@ function StatItem({ label, value, suffix, delay }: { label: string; value: numbe
       transition={{ duration: 0.5, delay }}
       className="flex flex-col items-center text-center px-4"
     >
-      <div className="text-3xl md:text-4xl font-display font-bold text-white mb-2 text-glow">
+      <div className="stats-number text-3xl md:text-4xl font-display font-bold text-white mb-2 text-glow">
         {Number.isInteger(value) ? Math.floor(count) : count.toFixed(2)}{suffix}
       </div>
       <div className="text-sm text-slate-400 font-medium uppercase tracking-wider">

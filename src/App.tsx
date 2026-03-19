@@ -15,6 +15,12 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
 export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    const stored = window.localStorage.getItem('theme');
+    return stored === 'light' || stored === 'dark' ? (stored as 'light' | 'dark') : 'dark';
+  });
+
   const [konamiActive, setKonamiActive] = useState(false);
 
   useEffect(() => {
@@ -42,18 +48,30 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    window.localStorage.setItem('theme', theme);
+  }, [theme]);
+
   return (
-    <div className="min-h-screen bg-space text-slate-300 font-sans selection:bg-violet/30 selection:text-white overflow-x-hidden relative">
+    <div className="min-h-screen font-sans selection:bg-violet/30 selection:text-white overflow-x-hidden relative">
       {/* Animated Background Orbs */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#4c1d95]/20 blur-[100px] animate-[float-orb_20s_ease-in-out_infinite]" />
-        <div className="absolute top-[40%] right-[-10%] w-[35vw] h-[35vw] rounded-full bg-[#6d28d9]/20 blur-[100px] animate-[float-orb_25s_ease-in-out_infinite_reverse]" />
-        <div className="absolute bottom-[-10%] left-[20%] w-[45vw] h-[45vw] rounded-full bg-[#7c3aed]/15 blur-[120px] animate-[float-orb_30s_ease-in-out_infinite]" />
+        <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full orb-primary blur-[100px] animate-[float-orb_20s_ease-in-out_infinite]" />
+        <div className="absolute top-[40%] right-[-10%] w-[35vw] h-[35vw] rounded-full orb-secondary blur-[100px] animate-[float-orb_25s_ease-in-out_infinite_reverse]" />
+        <div className="absolute bottom-[-10%] left-[20%] w-[45vw] h-[45vw] rounded-full orb-tertiary blur-[120px] animate-[float-orb_30s_ease-in-out_infinite]" />
       </div>
 
       <div className="relative z-10">
         <LoadingScreen />
-        <Navbar />
+        <Navbar
+          theme={theme}
+          toggleTheme={() =>
+            setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+          }
+        />
         
         <main>
           <Hero />

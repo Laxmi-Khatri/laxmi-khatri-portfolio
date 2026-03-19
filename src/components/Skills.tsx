@@ -72,7 +72,7 @@ export function Skills() {
                 {category.skills.map((skill, sIdx) => (
                   <span
                     key={sIdx}
-                    className="px-3 py-1.5 text-sm font-medium text-violet-light bg-violet/15 rounded-lg border border-violet/30 hover:bg-violet/25 hover:text-white transition-colors cursor-default"
+                    className="skill-badge px-3 py-1.5 text-sm font-medium text-violet-light bg-violet/15 rounded-lg border border-violet/30 hover:bg-violet/25 hover:text-white transition-colors cursor-default"
                   >
                     {skill}
                   </span>

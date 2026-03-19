@@ -42,7 +42,7 @@ export function Experience() {
 
   return (
     <section id="experience" className="py-24 relative bg-transparent">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export function Experience() {
 
         <div className="relative">
           {/* Vertical Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-violet to-magenta opacity-50" />
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-[#7c3aed] to-[#a21caf] opacity-50" />
 
           <div className="space-y-8 md:space-y-12">
             {experiences.map((exp, idx) => (

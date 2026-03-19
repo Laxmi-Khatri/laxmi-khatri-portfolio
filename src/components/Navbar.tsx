@@ -1,8 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 
-export function Navbar() {
+type NavbarProps = {
+  theme: 'dark' | 'light';
+  toggleTheme: () => void;
+};
+
+export function Navbar({ theme, toggleTheme }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -55,22 +60,70 @@ export function Navbar() {
                 {link.name}
               </a>
             ))}
-            <div className="flex items-center gap-2 bg-white/5 border border-violet/20 rounded-full px-4 py-2">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-violet shadow-[0_0_10px_rgba(139,92,246,0.8)]"></span>
-              </span>
-              <span className="text-xs font-medium text-slate-200">Available for freelance</span>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 availability-badge rounded-full px-4 py-2">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-violet shadow-[0_0_10px_rgba(139,92,246,0.8)]"></span>
+                </span>
+                <span className="text-xs font-medium text-slate-200">Available for freelance</span>
+              </div>
+              {/* Theme Toggle - Desktop */}
+              <button
+                onClick={toggleTheme}
+                className="p-2 glass-card rounded-full hover:border-violet/50 transition-all box-glow-hover flex items-center justify-center min-h-[40px] min-w-[40px]"
+                aria-label="Toggle theme"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={theme}
+                    initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {theme === 'dark' ? (
+                      <Moon size={18} className="text-violet" />
+                    ) : (
+                      <Sun size={18} className="text-violet" />
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </button>
             </div>
           </nav>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2 -mr-2 text-slate-300 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile Right Side: Theme toggle + menu */}
+          <div className="flex items-center gap-4 md:hidden">
+            <button
+              onClick={toggleTheme}
+              className="p-2 glass-card rounded-full hover:border-violet/50 transition-all box-glow-hover flex items-center justify-center min-h-[40px] min-w-[40px]"
+              aria-label="Toggle theme"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={theme}
+                  initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {theme === 'dark' ? (
+                    <Moon size={18} className="text-violet" />
+                  ) : (
+                    <Sun size={18} className="text-violet" />
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </button>
+            <button
+              className="p-2 -mr-2 text-slate-300 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Nav */}
@@ -93,11 +146,13 @@ export function Navbar() {
                 </a>
               ))}
               <div className="flex items-center gap-2 mt-2">
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-violet shadow-[0_0_10px_rgba(139,92,246,0.8)]"></span>
-                </span>
-                <span className="text-sm font-medium text-slate-200">Available for freelance</span>
+                <div className="flex items-center gap-2 availability-badge rounded-full px-3 py-2 w-fit">
+                  <span className="relative flex h-3 w-3">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-violet shadow-[0_0_10px_rgba(139,92,246,0.8)]"></span>
+                  </span>
+                  <span className="text-sm font-medium text-slate-200">Available for freelance</span>
+                </div>
               </div>
             </motion.div>
           )}

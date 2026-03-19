@@ -85,13 +85,13 @@ function ProjectCard({ project, index }: { project: any; index: number; key?: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
-      className={`group relative flex flex-col justify-between p-8 glass-card box-glow-hover transition-all duration-300 hover:-translate-y-2 ${
+      className={`project-card group relative flex flex-col justify-between p-8 glass-card box-glow-hover transition-all duration-300 hover:-translate-y-2 ${
         project.highlight ? 'border-violet/50 shadow-[0_0_30px_rgba(139,92,246,0.25)]' : ''
       }`}
     >
       <div>
         <div className="flex justify-between items-start mb-6">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-violet/10 border border-violet/20 text-xs font-medium text-violet-light">
+          <div className="project-metric inline-flex items-center px-3 py-1 rounded-full bg-violet/10 border border-violet/20 text-xs font-medium text-violet-light">
             {project.metric}
           </div>
           <div className="flex gap-3">

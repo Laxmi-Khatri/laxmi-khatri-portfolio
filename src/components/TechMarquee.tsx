@@ -50,7 +50,7 @@ const Badge: React.FC<{ item: any }> = ({ item }) => {
 
 export function TechMarquee() {
   return (
-    <section className="py-8 bg-transparent border-y border-violet/20 overflow-hidden relative">
+    <section className="marquee-section py-8 bg-transparent border-y border-violet/20 overflow-hidden relative">
       <div 
         className="flex flex-col gap-6 relative z-0"
         style={{

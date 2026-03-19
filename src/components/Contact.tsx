@@ -72,7 +72,7 @@ export function Contact() {
             <form onSubmit={handleSubmit} className="space-y-6 glass-card p-6 md:p-8 box-glow-hover">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-slate-300">Your Name</label>
+                  <label htmlFor="name" className="contact-label text-sm font-medium text-slate-300">Your Name</label>
                   <input
                     type="text"
                     id="name"
@@ -80,12 +80,12 @@ export function Contact() {
                     required
                     value={formState.name}
                     onChange={handleChange}
-                    className="glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
+                    className="contact-input glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
                     placeholder="John Doe"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-slate-300">Email Address</label>
+                  <label htmlFor="email" className="contact-label text-sm font-medium text-slate-300">Email Address</label>
                   <input
                     type="email"
                     id="email"
@@ -93,7 +93,7 @@ export function Contact() {
                     required
                     value={formState.email}
                     onChange={handleChange}
-                    className="glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
+                    className="contact-input glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -101,13 +101,13 @@ export function Contact() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="projectType" className="text-sm font-medium text-slate-300">Project Type</label>
+                  <label htmlFor="projectType" className="contact-label text-sm font-medium text-slate-300">Project Type</label>
                   <select
                     id="projectType"
                     name="projectType"
                     value={formState.projectType}
                     onChange={handleChange}
-                    className="glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all appearance-none"
+                    className="contact-input glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all appearance-none"
                   >
                     <option value="" disabled className="bg-space text-white">Select a type</option>
                     <option value="web" className="bg-space text-white">Full Stack Web App</option>
@@ -117,13 +117,13 @@ export function Contact() {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="budget" className="text-sm font-medium text-slate-300">Budget Range</label>
+                  <label htmlFor="budget" className="contact-label text-sm font-medium text-slate-300">Budget Range</label>
                   <select
                     id="budget"
                     name="budget"
                     value={formState.budget}
                     onChange={handleChange}
-                    className="glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all appearance-none"
+                    className="contact-input glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all appearance-none"
                   >
                     <option value="" disabled className="bg-space text-white">Select a range</option>
                     <option value="small" className="bg-space text-white">&lt;$1k</option>
@@ -135,7 +135,7 @@ export function Contact() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-medium text-slate-300">Message</label>
+                <label htmlFor="message" className="contact-label text-sm font-medium text-slate-300">Message</label>
                 <textarea
                   id="message"
                   name="message"
@@ -143,7 +143,7 @@ export function Contact() {
                   rows={4}
                   value={formState.message}
                   onChange={handleChange}
-                  className="glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all resize-none"
+                  className="contact-input glass-input w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
