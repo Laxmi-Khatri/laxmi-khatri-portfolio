@@ -12,17 +12,51 @@ export function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage('');
+
+    const accessKey = process.env.VITE_WEB3FORMS_API_KEY;
+    if (!accessKey) {
+      setErrorMessage('Missing Web3Forms API key. Set VITE_WEB3FORMS_API_KEY in your .env file.');
+      return;
+    }
+
     setIsSubmitting(true);
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const payload = {
+        access_key: accessKey,
+        subject: `New message from ${formState.name || 'website visitor'}`,
+        name: formState.name,
+        email: formState.email,
+        message: `Project Type: ${formState.projectType || 'Not specified'}\nBudget: ${formState.budget || 'Not specified'}\n\n${formState.message}`
+      };
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const json = await response.json();
+
+      if (!response.ok || json.success !== true) {
+        throw new Error(json.message || 'Failed to send message.');
+      }
+
       setIsSuccess(true);
       setFormState({ name: '', email: '', projectType: '', budget: '', message: '' });
       setTimeout(() => setIsSuccess(false), 5000);
-    }, 1500);
+    } catch (error: any) {
+      setErrorMessage(error?.message ?? 'Something went wrong. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -163,6 +197,9 @@ export function Contact() {
                   </>
                 )}
               </button>
+              {errorMessage && (
+                <p className="text-sm text-red-400 mt-2">{errorMessage}</p>
+              )}
             </form>
           </motion.div>
         </div>
