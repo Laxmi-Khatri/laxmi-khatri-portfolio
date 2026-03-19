@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-space: #080810;
+  --color-violet: #8b5cf6;
+  --color-purple: #a855f7;
+  --color-magenta: #ec4899;
+  --color-violet-light: #c4b5fd;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet to-magenta;
+  }
+  .bg-gradient-accent {
+    @apply bg-gradient-to-r from-violet to-magenta;
+  }
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-[20px] border border-white/10 rounded-2xl;
+  }
+  .glass-nav {
+    @apply bg-[#080810]/70 backdrop-blur-[30px] border-b border-violet/20;
+  }
+  .glass-input {
+    @apply bg-white/5 border border-violet/30 focus:border-violet focus:ring-1 focus:ring-violet/40 focus:shadow-[0_0_15px_rgba(139,92,246,0.4)] outline-none transition-all;
+  }
+  .text-glow {
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  }
+  .box-glow {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+  }
+  .box-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+    border-color: rgba(139, 92, 246, 0.6);
+  }
+
+  @keyframes marquee-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.333333%); }
+  }
+
+  @keyframes marquee-right {
+    0% { transform: translateX(-33.333333%); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes float-orb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(139, 92, 246, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.8); }
+  }
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-space);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-space);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-violet), var(--color-magenta));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--color-purple), var(--color-magenta));
+}
