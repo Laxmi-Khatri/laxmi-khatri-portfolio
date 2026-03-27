@@ -45,7 +45,7 @@ export type ExperienceItem = {
 };
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    role: 'Senior Full Stack Developer',
+    role: 'Full Stack Developer',
     company: 'Codebird Technologies Pvt. Ltd.',
     period: 'Sep 2024 – Feb 2026',
     location: 'Jaipur, India',

@@ -1,6 +1,6 @@
 # Laxmi Khatri — Portfolio
 
-> Senior Full Stack Developer | Node.js · React · TypeScript · Web3 · AI
+> Full Stack Developer | Node.js · React · TypeScript · Web3 · AI
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-8b5cf6?style=for-the-badge&logo=vercel&logoColor=white)](https://laxmi-khatri-portfolio.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/laxmi-khatri)
