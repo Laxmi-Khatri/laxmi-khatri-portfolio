@@ -1,3 +1,4 @@
+'use client'
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -35,8 +36,8 @@ export function Navbar({ theme, toggleTheme }: NavbarProps) {
         style={{ scaleX }}
       />
       <header
-        className={`fixed top-0 w-full z-40 transition-all duration-300 ${
-          isScrolled ? 'glass-nav py-4' : 'bg-transparent py-6'
+        className={`fixed top-0 w-full z-40 transition-all duration-300 py-4 ${
+          isScrolled ? 'glass-nav' : 'bg-transparent'
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">

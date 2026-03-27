@@ -1,3 +1,4 @@
+'use client'
 import { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { STATS } from '../data/constants';

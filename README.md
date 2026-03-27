@@ -1,114 +1,171 @@
-# Laxmi Khatri — Portfolio
+# Laxmi Khatri - Full Stack Developer Portfolio
 
-> Full Stack Developer | Node.js · React · TypeScript · Web3 · AI
-
-[![Live Demo](https://img.shields.io/badge/Live-Demo-8b5cf6?style=for-the-badge&logo=vercel&logoColor=white)](https://laxmi-khatri-portfolio.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/laxmi-khatri)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:laxmi64khatri@gmail.com)
-
----
-
-## 🚀 About
-
-Personal portfolio website showcasing 5+ years of full stack development experience — built with React, TypeScript, and Framer Motion. Features a system-design inspired tech orbit, glassmorphism UI, and dark/light mode.
-
-**Key highlights:**
-- Scaled backend infrastructure to **1.2M users** at 99.99% uptime
-- Built Telegram Mini App games reaching **12 million users**
-- Reduced server costs by **40%** through platform modernization
-- Led teams of **5+ developers** across 4 concurrent live products
-
----
+A modern, responsive portfolio website built with Next.js 15, React 19, and Tailwind CSS v4. Showcases full stack development expertise with interactive animations, dark/light theme support, and a Konami code easter egg.
 
 ## ✨ Features
 
-- 🌙 Dark / Light mode toggle
-- 🪐 System-design layered tech orbit (Frontend → Backend → Database → DevOps)
-- ⚡ Smooth animations with Framer Motion
-- 📱 Fully responsive — mobile, tablet, desktop
-- 🔍 SEO optimized with Open Graph & Schema.org
-- 💌 Contact form
-- 🏃 Loading screen with letter-by-letter animation
+- **Modern Tech Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS v4
+- **Animations**: Smooth animations using Framer Motion (motion/react)
+- **Dark/Light Mode**: Theme toggle with localStorage persistence
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **Contact Form**: Integrated Web3Forms for email submissions
+- **Components**:
+  - Hero section with animated tech stack orbits
+  - About section highlighting key achievements
+  - Skills section with categorized technologies
+  - Projects showcase with metrics
+  - Experience timeline
+  - Services offered
+  - Testimonials section
+  - Contact form
+  - Footer with social links
+  - Tech marquee with scrolling badges
+  - Loading screen
+  - Navbar with smooth scroll navigation
+- **Easter Egg**: Konami code (↑ ↑ ↓ ↓ ← → ← → B A) triggers a fun surprise
 
----
+## 🚀 Getting Started
 
-## 🛠️ Built With
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-| Tech | Purpose |
-|------|---------|
-| React 18 | UI framework |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling |
-| Framer Motion | Animations |
-| Vite | Build tool |
-| Devicons | Tech skill icons |
+### Installation
 
----
-
-## 📦 Run Locally
-
+1. Clone the repository
 ```bash
-# Clone the repo
-git clone https://github.com/laxmi-khatri/portfolio.git
+git clone <repo-url>
+cd laxmi-khatri
+```
 
-# Install dependencies
-cd portfolio
+2. Install dependencies
+```bash
 npm install
+```
 
-# Start dev server
+3. Set up environment variables
+```bash
+cp .env.local.example .env.local
+```
+
+4. Get your Web3Forms API key from [https://web3forms.com](https://web3forms.com) and add it to `.env.local`:
+```
+NEXT_PUBLIC_WEB3FORMS_API_KEY=your_api_key_here
+```
+
+5. Run the development server
+```bash
 npm run dev
 ```
 
----
+Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
-## 🌍 Deploy
+## 📦 Build & Deployment
 
-Deployed on **Vercel** — auto deploys on every push to `main`.
-
+Build for production:
 ```bash
-# Build for production
 npm run build
+npm start
 ```
+
+The portfolio is optimized for deployment on Vercel or any Node.js hosting platform.
+
+## 🎨 Customization
+
+### Update Portfolio Content
+Edit `data/constants.ts` to customize:
+- Navigation links
+- About/highlight sections
+- Experience timeline
+- Projects portfolio
+- Skills categories
+- Services offered
+- Statistics
+- Testimonials
+
+### Theme Customization
+- Theme colors defined in `app/globals.css`
+- Tailwind config in `tailwind.config.ts`
+- Custom CSS utilities for glass morphism effects
+
+### Fonts
+- **Sans**: Inter (via Google Fonts)
+- **Display**: Space Grotesk (via Google Fonts)
+
+## 📂 Project Structure
+
+```
+laxmi-khatri/
+├── app/
+│   ├── layout.tsx       # Root layout with metadata & fonts
+│   ├── page.tsx         # Main portfolio page
+│   └── globals.css      # Global styles & Tailwind utilities
+├── components/          # React components
+│   ├── About.tsx
+│   ├── Contact.tsx      # Contact form with Web3Forms
+│   ├── Experience.tsx
+│   ├── Footer.tsx
+│   ├── Hero.tsx         # Hero section with rotating tech stacks
+│   ├── LoadingScreen.tsx
+│   ├── Navbar.tsx       # Navigation with theme toggle
+│   ├── Projects.tsx
+│   ├── Services.tsx
+│   ├── Skills.tsx
+│   ├── Stats.tsx        # Key statistics
+│   ├── TechMarquee.tsx  # Scrolling tech badges
+│   └── Testimonials.tsx
+├── data/
+│   └── constants.ts     # All portfolio content
+├── public/              # Static assets
+├── tailwind.config.ts   # Tailwind CSS configuration
+├── postcss.config.mjs   # PostCSS configuration
+├── next.config.ts       # Next.js configuration
+└── tsconfig.json        # TypeScript configuration
+```
+
+## 🔧 Technologies
+
+**Frontend:**
+- Next.js 15 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion (animations)
+- Lucide React (icons)
+
+**Backend:**
+- Next.js Server Components (when needed)
+- Web3Forms API (contact form)
+
+**Styling:**
+- Tailwind CSS v4 with @tailwindcss/postcss
+- Custom CSS utilities
+- Dark/Light theme support
+
+**Tools:**
+- TypeScript
+- ESLint
+- PostCSS
+
+## 📝 License
+
+This project is open source and available under the MIT License.
+
+## 👤 Author
+
+**Laxmi Khatri** - Full Stack Developer
+
+- Portfolio: [laxmikhatri.com](https://laxmikhatri.com)
+- GitHub: [@yourgithub](https://github.com)
+- LinkedIn: [@yourgithub](https://linkedin.com/in)
 
 ---
 
-## 📁 Project Structure
+**Last Updated**: March 27, 2026
 
-```
-src/
-├── components/
-│   ├── About.tsx         # About me section
-│   ├── Contact.tsx       # Contact form
-│   ├── Experience.tsx    # Professional journey timeline
-│   ├── Footer.tsx        # Footer section
-│   ├── Hero.tsx          # Landing section with orbit animation
-│   ├── LoadingScreen.tsx # Animated loading screen
-│   ├── Navbar.tsx        # Navigation with theme toggle
-│   ├── Projects.tsx      # Featured projects
-│   ├── Services.tsx      # Freelance services
-│   ├── Skills.tsx        # Technical Arsenal section
-│   ├── Stats.tsx         # Stats counter bar
-│   ├── TechMarquee.tsx   # Scrolling tech skills marquee
-│   └── Testimonials.tsx  # Client testimonials
-├── App.tsx
-├── index.css
-└── main.tsx
-public/
-├── photo.jpg             # Profile photo
-└── og-image.png          # Social share preview image
-```
 
----
+## Deploy on Vercel
 
-## 📬 Contact
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-- **Email:** laxmi64khatri@gmail.com
-- **LinkedIn:** [linkedin.com/in/laxmi-khatri](https://linkedin.com/in/laxmi-khatri)
-- **GitHub:** [github.com/laxmi-khatri](https://github.com/laxmi-khatri)
-- **Location:** Jaipur, Rajasthan, India (Remote Available)
-
----
-
-<div align="center">
-  <p>Made with 💜 in Jaipur, India</p>
-</div>
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

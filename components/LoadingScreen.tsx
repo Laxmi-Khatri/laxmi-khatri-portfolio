@@ -1,3 +1,4 @@
+'use client'
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LOADING_MESSAGES } from '../data/constants';
@@ -6,13 +7,21 @@ export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
   const [isDark, setIsDark] = useState(true);
-  const [viewport, setViewport] = useState({ width: typeof window !== 'undefined' ? window.innerWidth : 1024, height: typeof window !== 'undefined' ? window.innerHeight : 768 });
+  const [viewport, setViewport] = useState({ width: 1024, height: 768 });
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+    
+    // Initialize viewport
+    setViewport({ width: window.innerWidth, height: window.innerHeight });
+    
+    // Check theme
     const checkTheme = () => {
       const isDarkMode =
         document.documentElement.classList.contains('dark') ||
         document.body.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') !== 'light' ||
         window.matchMedia('(prefers-color-scheme: dark)').matches;
       setIsDark(isDarkMode);
     };

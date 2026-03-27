@@ -1,3 +1,4 @@
+'use client'
 import { motion } from 'motion/react';
 import { ExternalLink, Github } from 'lucide-react';
 import { PROJECTS } from '../data/constants';

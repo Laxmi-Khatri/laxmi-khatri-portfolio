@@ -1,3 +1,4 @@
+'use client'
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
@@ -18,9 +19,9 @@ export function Contact() {
     e.preventDefault();
     setErrorMessage('');
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_API_KEY;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_API_KEY;
     if (!accessKey) {
-      setErrorMessage('Missing Web3Forms API key. Set VITE_WEB3FORMS_API_KEY in your .env file.');
+      setErrorMessage('Missing Web3Forms API key. Set NEXT_PUBLIC_WEB3FORMS_API_KEY in your .env.local file.');
       return;
     }
 

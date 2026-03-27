@@ -1,3 +1,4 @@
+'use client'
 import { motion } from 'motion/react';
 import { Star, Quote } from 'lucide-react';
 import { TESTIMONIALS } from '../data/constants';

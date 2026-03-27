@@ -1,3 +1,4 @@
+'use client'
 import React from 'react';
 import { Sparkles, Bot, Hexagon } from 'lucide-react';
 import { TECH_ROW_1, TECH_ROW_2 } from '../data/constants';
