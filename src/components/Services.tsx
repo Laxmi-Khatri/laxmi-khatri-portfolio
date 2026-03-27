@@ -1,39 +1,8 @@
 import { motion } from 'motion/react';
-import { Code2, Zap, MessageSquare, Bot, Database, Blocks } from 'lucide-react';
+import { SERVICES } from '../data/constants';
 
 export function Services() {
-  const services = [
-    {
-      icon: <Code2 size={32} />,
-      title: "Full Stack Web Applications",
-      desc: "End-to-end development using React, Node.js, and modern databases. Scalable architectures built for growth."
-    },
-    {
-      icon: <Zap size={32} />,
-      title: "Real-Time Systems & Chat Apps",
-      desc: "Low-latency applications using Socket.IO, Kafka, and WebRTC for gaming, trading, or communication."
-    },
-    {
-      icon: <MessageSquare size={32} />,
-      title: "Telegram Bots & Mini Apps",
-      desc: "Interactive Telegram mini-apps with Web3 integration, payment gateways, and complex game loops."
-    },
-    {
-      icon: <Bot size={32} />,
-      title: "AI-Powered Automation",
-      desc: "Integrating Gemini AI, OpenAI, and custom LLM pipelines to automate workflows and generate content."
-    },
-    {
-      icon: <Database size={32} />,
-      title: "REST API & Backend Development",
-      desc: "Robust, secure, and well-documented (Swagger) APIs built with Express.js, Laravel, or Next.js."
-    },
-    {
-      icon: <Blocks size={32} />,
-      title: "Web3 & Blockchain Integration",
-      desc: "Wallet connections, smart contract interactions, and decentralized application (dApp) development."
-    }
-  ];
+  const services = SERVICES;
 
   return (
     <section id="services" className="py-24 relative">

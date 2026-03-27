@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import { NAV_LINKS } from '../data/constants';
 
 type NavbarProps = {
   theme: 'dark' | 'light';
@@ -25,13 +26,7 @@ export function Navbar({ theme, toggleTheme }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const navLinks = NAV_LINKS;
 
   return (
     <>

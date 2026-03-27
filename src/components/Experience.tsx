@@ -1,44 +1,9 @@
 import { motion } from 'motion/react';
 import { Briefcase, Calendar } from 'lucide-react';
+import { EXPERIENCES } from '../data/constants';
 
 export function Experience() {
-  const experiences = [
-    {
-      role: "Senior Full Stack Developer",
-      company: "Codebird Technologies Pvt. Ltd.",
-      period: "Sep 2024 – Feb 2026",
-      location: "Jaipur, India",
-      highlights: [
-        "Scaled backend infrastructure to support 1.2 million users with 99.99% uptime during peak traffic.",
-        "Led a team of 5+ developers across 4 concurrent Telegram Mini App game products.",
-        "Designed scalable system architecture and REST/GraphQL APIs documented with Swagger/OpenAPI.",
-        "Engineered AI crypto news platform (Gemini AI, GraphQL, AWS S3) white-labeled for enterprise clients."
-      ]
-    },
-    {
-      role: "Full Stack Web Developer",
-      company: "Orion InfoSolutions",
-      period: "Jun 2021 – Aug 2024",
-      location: "Jaipur, India",
-      highlights: [
-        "Modernized legacy PHP/jQuery gaming platforms into real-time MERN-stack applications.",
-        "Spearheaded development of multi-game suite and sports betting sites serving global clients.",
-        "Managed Linux server administration (security hardening, deployment pipelines, uptime monitoring).",
-        "Developed Stack Voice - a hierarchical group voice calling app using Agora SDK."
-      ]
-    },
-    {
-      role: "PHP Web Developer",
-      company: "Finance Clinics",
-      period: "Jul 2020 – Jun 2021",
-      location: "Jaipur, India",
-      highlights: [
-        "Built full-stack home lab sample collection site with Twilio WhatsApp API for automated notifications.",
-        "Designed role-based admin panel managing diagnostic tests and dynamic pricing configurations.",
-        "Delivered end-to-end solution independently within a startup environment."
-      ]
-    }
-  ];
+  const experiences = EXPERIENCES;
 
   return (
     <section id="experience" className="py-24 relative bg-transparent">

@@ -1,16 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-
-const LOADING_MESSAGES = [
-  'Initializing...',
-  'Loading projects...',
-  'Almost ready...',
-];
+import { LOADING_MESSAGES } from '../data/constants';
 
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
   const [isDark, setIsDark] = useState(true);
+  const [viewport, setViewport] = useState({ width: typeof window !== 'undefined' ? window.innerWidth : 1024, height: typeof window !== 'undefined' ? window.innerHeight : 768 });
 
   useEffect(() => {
     const checkTheme = () => {
@@ -27,12 +23,22 @@ export function LoadingScreen() {
       setLoadingMessageIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
     }, 900);
 
+    const handleResize = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+    };
+    window.addEventListener('resize', handleResize);
+
     return () => {
       clearTimeout(hideTimer);
       clearInterval(messageTimer);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
+  // Responsive calculations based on viewport
+  const isMobile = viewport.width < 768;
+  const isTablet = viewport.width >= 768 && viewport.width < 1024;
+  
   const name = 'LAXMI KHATRI'.split('');
 
   const theme = {
@@ -46,6 +52,20 @@ export function LoadingScreen() {
     trackColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(139,92,246,0.15)',
   };
 
+  // Responsive orb sizes
+  const orbSizes = {
+    orb1: { width: isMobile ? 300 : isTablet ? 400 : 500, height: isMobile ? 300 : isTablet ? 400 : 500 },
+    orb2: { width: isMobile ? 250 : isTablet ? 320 : 400, height: isMobile ? 250 : isTablet ? 320 : 400 },
+    orb3: { width: isMobile ? 180 : isTablet ? 220 : 280, height: isMobile ? 180 : isTablet ? 220 : 280 },
+  };
+
+  // Responsive positions for orbs
+  const orbPositions = {
+    orb1: isMobile ? { top: '-80px', right: '-80px' } : isTablet ? { top: '-100px', right: '-100px' } : { top: '-100px', right: '-100px' },
+    orb2: isMobile ? { bottom: '-60px', left: '-60px' } : isTablet ? { bottom: '-80px', left: '-80px' } : { bottom: '-80px', left: '-80px' },
+    orb3: isMobile ? { top: '35%', right: '10%' } : isTablet ? { top: '40%', right: '10%' } : { top: '40%', right: '15%' },
+  };
+
   const overlayStyle: React.CSSProperties = {
     position: 'fixed',
     inset: 0,
@@ -57,6 +77,7 @@ export function LoadingScreen() {
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.bg,
+    padding: '20px',
   };
 
   const orbBase: React.CSSProperties = {
@@ -72,11 +93,12 @@ export function LoadingScreen() {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: '18px',
+    gap: isMobile ? '12px' : '18px',
+    maxWidth: '100%',
   };
 
   const logoStyle: React.CSSProperties = {
-    fontSize: '5rem',
+    fontSize: isMobile ? 'clamp(2.5rem, 8vw, 5rem)' : 'clamp(3rem, 6vw, 5rem)',
     fontWeight: 800,
     letterSpacing: '-0.02em',
     background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
@@ -91,22 +113,24 @@ export function LoadingScreen() {
     display: 'flex',
     justifyContent: 'center',
     gap: '0.25em',
-    fontSize: '1.8rem',
+    fontSize: isMobile ? 'clamp(1rem, 5vw, 1.8rem)' : 'clamp(1.2rem, 4vw, 1.8rem)',
     fontWeight: 700,
-    letterSpacing: '0.4em',
+    letterSpacing: isMobile ? '0.2em' : '0.4em',
     color: theme.nameColor,
+    flexWrap: 'wrap',
   };
 
   const titleStyle: React.CSSProperties = {
-    fontSize: '0.72rem',
-    letterSpacing: '0.25em',
+    fontSize: isMobile ? 'clamp(0.5rem, 2.5vw, 0.72rem)' : 'clamp(0.6rem, 1.5vw, 0.72rem)',
+    letterSpacing: isMobile ? '0.15em' : '0.25em',
     textTransform: 'uppercase' as const,
     color: theme.titleColor,
     marginTop: '-4px',
+    textAlign: 'center',
   };
 
   const trackWrapStyle: React.CSSProperties = {
-    width: '180px',
+    width: isMobile ? '120px' : isTablet ? '150px' : '180px',
     height: '2px',
     borderRadius: '999px',
     background: theme.trackColor,
@@ -122,10 +146,11 @@ export function LoadingScreen() {
   };
 
   const loadingTextStyle: React.CSSProperties = {
-    fontSize: '0.7rem',
+    fontSize: isMobile ? 'clamp(0.5rem, 2vw, 0.7rem)' : 'clamp(0.6rem, 1.5vw, 0.7rem)',
     color: theme.textColor,
     letterSpacing: '0.08em',
     marginTop: '-4px',
+    textAlign: 'center',
   };
 
   return (
@@ -142,11 +167,10 @@ export function LoadingScreen() {
             <motion.div
               style={{
                 ...orbBase,
-                width: '500px',
-                height: '500px',
+                width: orbSizes.orb1.width,
+                height: orbSizes.orb1.height,
                 background: theme.orb1,
-                top: '-100px',
-                right: '-100px',
+                ...orbPositions.orb1,
                 opacity: 0.6,
               }}
               animate={{ y: [0, 30, 0], scale: [1, 1.05, 1] }}
@@ -155,11 +179,10 @@ export function LoadingScreen() {
             <motion.div
               style={{
                 ...orbBase,
-                width: '400px',
-                height: '400px',
+                width: orbSizes.orb2.width,
+                height: orbSizes.orb2.height,
                 background: theme.orb2,
-                bottom: '-80px',
-                left: '-80px',
+                ...orbPositions.orb2,
                 opacity: 0.55,
               }}
               animate={{ y: [0, -25, 0], scale: [1, 1.08, 1] }}
@@ -168,11 +191,10 @@ export function LoadingScreen() {
             <motion.div
               style={{
                 ...orbBase,
-                width: '280px',
-                height: '280px',
+                width: orbSizes.orb3.width,
+                height: orbSizes.orb3.height,
                 background: theme.orb3,
-                top: '40%',
-                right: '15%',
+                ...orbPositions.orb3,
                 opacity: 0.4,
               }}
               animate={{ x: [0, 20, 0], y: [0, -15, 0] }}

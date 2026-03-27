@@ -1,14 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
+import { STATS } from '../data/constants';
 
 export function Stats() {
-  const stats = [
-    { label: "Years Experience", value: 5, suffix: "+" },
-    { label: "Users Scaled", value: 12, suffix: "M+" },
-    { label: "Uptime Achieved", value: 99.99, suffix: "%" },
-    { label: "Cost Reduction", value: 40, suffix: "%" },
-    { label: "Products Shipped", value: 10, suffix: "+" },
-  ];
+  const stats = STATS;
 
   return (
     <section className="py-12 border-y border-white/5 bg-white/[0.02]">

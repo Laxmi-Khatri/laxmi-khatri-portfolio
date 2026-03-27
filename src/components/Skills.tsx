@@ -1,44 +1,8 @@
 import { motion } from 'motion/react';
+import { SKILL_CATEGORIES } from '../data/constants';
 
 export function Skills() {
-  const skillCategories = [
-    {
-      title: "Languages",
-      skills: ["JavaScript (ES6+)", "TypeScript", "PHP", "HTML5", "CSS3", "SQL"]
-    },
-    {
-      title: "Backend",
-      skills: ["Node.js", "Express.js", "Laravel"]
-    },
-    {
-      title: "Frontend",
-      skills: ["React.js", "Next.js", "Angular", "Tailwind CSS", "jQuery"]
-    },
-    {
-      title: "Databases",
-      skills: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Firebase Firestore", "Supabase"]
-    },
-    {
-      title: "Cloud & DevOps",
-      skills: ["Docker", "AWS (S3, EC2)", "GitHub Actions", "Linux Server Admin", "Nginx", "Render"]
-    },
-    {
-      title: "AI & Blockchain",
-      skills: ["Gemini AI", "OpenAI API", "Web3", "Telegram Mini Apps", "Prompt Engineering"]
-    },
-    {
-      title: "API & Messaging",
-      skills: ["REST APIs", "GraphQL", "Socket.IO", "Kafka", "Swagger/OpenAPI", "Agora SDK"]
-    },
-    {
-      title: "Security",
-      skills: ["JWT", "OAuth2", "RBAC", "OWASP Top 10", "HTTPS/TLS"]
-    },
-    {
-      title: "Tools",
-      skills: ["Git/GitHub", "Postman", "Docker", "VS Code", "PM2", "Jest"]
-    }
-  ];
+  const skillCategories = SKILL_CATEGORIES;
 
   return (
     <section id="skills" className="py-24 relative bg-transparent">

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
+import { KONAMI_CODE } from './data/constants';
 import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
 import { Stats } from './components/Stats';
@@ -24,17 +25,12 @@ export default function App() {
   const [konamiActive, setKonamiActive] = useState(false);
 
   useEffect(() => {
-    const konamiCode = [
-      'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
-      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
-      'b', 'a'
-    ];
     let konamiIndex = 0;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === konamiCode[konamiIndex]) {
+      if (e.key === KONAMI_CODE[konamiIndex]) {
         konamiIndex++;
-        if (konamiIndex === konamiCode.length) {
+        if (konamiIndex === KONAMI_CODE.length) {
           setKonamiActive(true);
           konamiIndex = 0;
           setTimeout(() => setKonamiActive(false), 5000);

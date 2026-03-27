@@ -1,16 +1,9 @@
 import { motion } from 'motion/react';
 import { Star, Quote } from 'lucide-react';
+import { TESTIMONIALS } from '../data/constants';
 
 export function Testimonials() {
-  const testimonials = [
-    {
-      name: "Your Name Could Be Here",
-      role: "Future Client",
-      content: "Let's build something amazing together. I'm ready to bring my 5+ years of full-stack expertise to your next big idea.",
-      rating: 5,
-      placeholder: true
-    }
-  ];
+  const testimonials = TESTIMONIALS;
 
   return (
     <section id="testimonials" className="py-24 relative bg-transparent">

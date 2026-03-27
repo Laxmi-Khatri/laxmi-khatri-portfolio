@@ -1,29 +1,8 @@
 import { motion } from "motion/react";
-import { Users, Cpu, Zap, Cloud } from "lucide-react";
+import { HIGHLIGHTS } from "../data/constants";
 
 export function About() {
-	const highlights = [
-		{
-			icon: <Users className="text-violet" size={24} />,
-			title: "Team Leadership",
-			desc: "Led 5+ developers across 4 concurrent products.",
-		},
-		{
-			icon: <Cpu className="text-magenta" size={24} />,
-			title: "AI Integration",
-			desc: "Gemini AI, OpenAI, LLM-based automation pipelines.",
-		},
-		{
-			icon: <Zap className="text-violet" size={24} />,
-			title: "Real-Time Systems",
-			desc: "Socket.IO, Kafka event streaming, low-latency.",
-		},
-		{
-			icon: <Cloud className="text-magenta" size={24} />,
-			title: "Cloud DevOps",
-			desc: "AWS (S3, EC2), Docker, CI/CD, Linux Server Admin.",
-		},
-	];
+	const highlights = HIGHLIGHTS;
 
 	return (
 		<section id="about" className="py-24 relative">
@@ -85,12 +64,12 @@ export function About() {
 						className="relative flex justify-center order-1 md:order-2"
 					>
 						<div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 bg-gradient-accent animate-[spin_10s_linear_infinite]">
-							<div className="w-full h-full rounded-full bg-space overflow-hidden border-4 border-space animate-[spin_10s_linear_infinite_reverse]">
+							<div className="w-full h-full rounded-full bg-space overflow-hidden border-0 border-space animate-[spin_10s_linear_infinite_reverse]">
 								{/* Profile Photo */}
 								<img
 									src="/photo.jpg"
 									alt="Laxmi Khatri"
-									className="w-full h-full object-cover"
+									className="w-full h-full object-cover rounded-full"
 									referrerPolicy="no-referrer"
 								/>
 							</div>
